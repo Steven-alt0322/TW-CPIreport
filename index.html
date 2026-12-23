@@ -56,7 +56,7 @@ body{height:auto;overflow:auto}#stage{position:static;width:auto;height:auto;tra
 <h1>通膨體感與官方 CPI 的落差</h1>
 <p class="sub">資料截至 115 年 11 月（2026/11）</p>
 <div id="team" class="ed" data-k="team" data-ph="組別、組員姓名（到第 2 頁開啟編輯模式後，可回到這裡填寫）"></div>
-<div class="hero"><h2>110 年以來，外食費的漲幅是房租的近兩倍</h2>
+<div class="hero"><h2>長期累計（110 年至今）：外食費的漲幅是房租的近兩倍</h2>
 <div class="hb"><span>外食費</span><div style="width:100%;background:#c9560f"><b class="n">+22.61%</b></div></div>
 <div class="hb"><span>CPI 總指數</span><div style="width:57.3%;background:#4b5f85"><b class="n">+12.95%</b></div></div>
 <div class="hb"><span>房租</span><div style="width:51.3%;background:#0e7fa8"><b class="n">+11.61%</b></div></div>
@@ -71,7 +71,7 @@ body{height:auto;overflow:auto}#stage{position:static;width:auto;height:auto;tra
 @media(max-width:700px) and (orientation:portrait){.k{grid-template-columns:1fr 1fr}}
 </style>
 <section class="s" id="s1" aria-label="AI 的看法">
-<div class="hd"><p>第 1 頁　AI 的看法</p><h2>外食費年增 3.16%、房租 1.75%，差距比年初更大</h2></div>
+<div class="hd"><p>第 1 頁　AI 的看法</p><h2>和去年同月相比：外食費漲 3.16%、房租漲 1.75%</h2></div>
 <div class="k">
 <div class="c"><p>CPI 總指數年增率</p><b class="n">2.53%</b><p class="note">連續 7 個月高於 2%</p></div>
 <div class="c"><p>核心 CPI 年增率</p><b class="n">2.31%</b><p class="note">不含蔬果及能源</p></div>
@@ -79,9 +79,9 @@ body{height:auto;overflow:auto}#stage{position:static;width:auto;height:auto;tra
 <div class="c"><p>房租年增率</p><b class="n r">1.75%</b><p class="note">1 月為 1.99%，貢獻 0.26 個百分點</p></div>
 </div>
 <div class="g">
-<div class="c"><div class="row"><h3 id="t1">115 年各月年增率（%）</h3><div class="seg" id="seg"><button data-m="yoy" aria-pressed="true">年增率</button><button data-m="gap" aria-pressed="false">落差</button><button data-m="idx" aria-pressed="false">累計指數</button></div></div>
+<div class="c"><div class="row"><h3 id="t1">年增率：和去年同月相比（%）</h3><div class="seg" id="seg"><button data-m="yoy" aria-pressed="true">年增率</button><button data-m="gap" aria-pressed="false">落差</button><button data-m="idx" aria-pressed="false">累計指數</button></div></div>
 <div class="leg" id="l1"></div><div class="box"><canvas id="c1" role="img" aria-label="115 年 1 至 11 月外食費、房租與 CPI 走勢，數值見資料來源表"></canvas></div>
-<p class="note">各月採當月首次公布值；10 月 CPI 後修正為 2.35%。資料來源：主計總處物價變動概況。</p></div>
+<p class="note">年增率＝和去年同月相比；首頁長條圖則是和 110 年平均相比的累計漲幅。各月採首次公布值，10 月 CPI 後修正為 2.35%。資料來源：主計總處物價變動概況。</p></div>
 <div class="c"><h3>為什麼兩者走勢不同？</h3><ul class="why">
 <li><span class="tag">官方說明</span> <b>外食是成本推動，而且易漲難跌。</b>食材漲價、缺工使人力成本上升，業者轉嫁到售價，調漲後很少降回。</li>
 <li><span class="tag i">AI 推論</span> <b>房租受租約鎖定。</b>市場租金多在換約時才調整，指數反映的是所有租約的平均，所以漲得慢，但也不易停。</li>
@@ -283,9 +283,9 @@ const L=(label,data,c,o={})=>({label,data,borderColor:c,backgroundColor:c,border
 const ax=(o={})=>({x:{grid:{display:false},border:{color:'#9aa8bd'},ticks:{maxRotation:0,autoSkip:false,font:{size:13}}},y:{grid:{color:'#e6ebf2'},border:{display:false},...o}});
 const opt=(y,o={})=>({interaction:{mode:'index',intersect:false},layout:{padding:{right:62,top:14}},scales:ax(y),...o});
 const lg=a=>$('l1').innerHTML=a.map(([t,c])=>`<span><i style="background:${c}"></i>${t}</span>`).join('');
-const M={yoy:['115 年各月年增率（%）',()=>[L('外食費',D.food,F),L('CPI 總指數',D.cpi,G,{borderDash:[6,4]}),L('房租',D.rent,R)],{min:0,max:3.5,ticks:{stepSize:.5}}],
+const M={yoy:['年增率：和去年同月相比（%）',()=>[L('外食費',D.food,F),L('CPI 總指數',D.cpi,G,{borderDash:[6,4]}),L('房租',D.rent,R)],{min:0,max:3.5,ticks:{stepSize:.5}}],
 gap:['外食費年增率減房租年增率（百分點）',()=>[{label:'落差',data:D.food.map((v,i)=>+(v-D.rent[i]).toFixed(2)),backgroundColor:F,borderRadius:4,maxBarThickness:34,lab:'all'}],{min:0,max:1.8,ticks:{stepSize:.4}}],
-idx:['價格指數（民國 110 年平均＝100）',()=>[L('外食費',D.iF,F),L('CPI 總指數',D.iC,G,{borderDash:[6,4]}),L('房租',D.iR,R,{below:1,side:0})],{min:105,max:125,ticks:{stepSize:5}}]};
+idx:['長期累計：110 年平均＝100',()=>[L('外食費',D.iF,F),L('CPI 總指數',D.iC,G,{borderDash:[6,4]}),L('房租',D.iR,R,{below:1,side:0})],{min:105,max:125,ticks:{stepSize:5}}]};
 const L3=[['外食費',F],['CPI 總指數',G],['房租',R]];
 const mode=m=>{all('#seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));$('t1').textContent=M[m][0];lg(m==='gap'?[['外食費減房租',F]]:L3);CH[1]?.destroy();CH[1]=new Chart($('c1'),{type:m==='gap'?'bar':'line',data:{labels:D.m,datasets:M[m][1]()},options:opt(M[m][2])})};
 all('#seg button').forEach(b=>b.onclick=()=>mode(b.dataset.m));
